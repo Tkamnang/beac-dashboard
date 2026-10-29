@@ -1,0 +1,21 @@
+{
+  "name": "beac-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Orchestrateur npm pour le BEAC Dashboard (Python/Dash)",
+  "scripts": {
+    "setup": "python3 -m venv .venv && . .venv/bin/activate && pip install -r requirements-dev.txt",
+    "ingest": ". .venv/bin/activate && python -m app ingest data/samples/Statistiques-mensuelles-juin-2026.pdf",
+    "serve": ". .venv/bin/activate && python -m app serve --host 0.0.0.0 --port 8050",
+    "start": "npm run serve",
+    "dev": "npm run serve",
+    "export": ". .venv/bin/activate && python -m app export --format A4",
+    "test": ". .venv/bin/activate && pytest",
+    "status": ". .venv/bin/activate && python -m app status",
+    "tunnel": "npx --yes localtunnel --port 8050",
+    "online": "concurrently -n dash,tunnel -c blue,magenta \"npm:serve\" \"npm:tunnel\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}

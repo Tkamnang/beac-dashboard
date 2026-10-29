@@ -1,0 +1,30 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Données runtime (volumes Docker, voir docker-compose)
+data/uploads/
+data/exports/
+data/archives/
+data/*.db
+data/*.sqlite3
+logs/
+
+# Node
+node_modules/
+package-lock.json
+
+# Éditeurs / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Secrets
+.env
+*.pem
+!data/samples/
+!data/samples/**

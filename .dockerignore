@@ -1,0 +1,9 @@
+.git
+__pycache__
+*.pyc
+.pytest_cache
+data/beac.db
+data/uploads
+data/archive
+data/exports
+logs

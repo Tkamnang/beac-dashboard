@@ -1,0 +1,13 @@
+services:
+  beac:
+    build: .
+    image: beac-dashboard:latest
+    ports:
+      - "8050:8050"
+    volumes:
+      - beac-data:/data          # base SQLite, uploads, archives, exports, logs
+    restart: unless-stopped
+    # Pour déposer des PDF depuis l'hôte, remplacer le volume par un bind mount :
+    #   - ./data:/data
+volumes:
+  beac-data:
